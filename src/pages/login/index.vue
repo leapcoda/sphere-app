@@ -18,7 +18,7 @@
           <template #label>
             <div class="flex items-center">
               <span>+86</span>
-              <svg-icon name="down" :size="14" />
+              <svg-icon name="arrow-down" :size="14" />
             </div>
           </template>
         </t-input>
@@ -54,7 +54,7 @@
 import { ref, reactive, computed, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 
-import { formatPhone } from '@/utils/format';
+import { formatPhoneNumber } from '@/utils/format';
 
 const router = useRouter();
 
@@ -74,7 +74,7 @@ const countdown = ref(0);
 const agreement = ref(false);
 
 const displayPhone = computed({
-  get: () => formatPhone(loginData.phone),
+  get: () => formatPhoneNumber(loginData.phone),
   set: (value: string) => {
     loginData.phone = value.replace(/\s/g, '');
   },
@@ -110,7 +110,7 @@ const toggleType = () => {
   loginData.password = '';
 };
 
-let timer: number | null = null;
+let timer: ReturnType<typeof setInterval> | null = null;
 
 const startCountdown = (seconds: number) => {
   clearCountdown();
