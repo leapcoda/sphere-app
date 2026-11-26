@@ -21,6 +21,7 @@
 
   /* 边框半径 */
   --radius-xs: 2px;
+  --radius-sm: 4px;
 
   /* 品牌色 */
   --color-brand: #01c2c3;
@@ -39,4 +40,13 @@
   /* 背景色 */
   --color-surface: #f5f5f7;
   --color-surface-2: #fafafc;
+}
+
+/* 隐藏滚动条 */
+@utility hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

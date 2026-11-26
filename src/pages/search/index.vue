@@ -1,18 +1,18 @@
 <template>
-  <div class="page pl-6 pr-5 pt-4">
+  <div class="page px-5 pb-5">
     <!-- 历史记录 -->
-    <section v-if="historyList.length">
+    <section v-if="historyList.length" class="mt-2">
       <div class="h-6 flex items-center justify-between">
         <h2 class="text-xs font-medium text-foreground">历史记录</h2>
         <svg-icon name="delete" :size="20" color="var(--icon-color)" @click="clearHistory" />
       </div>
-      <div ref="historyRef" class="mt-4 flex flex-wrap gap-2">
+      <div ref="historyRef" class="mt-2 flex flex-wrap gap-2">
         <div v-for="item in visibleHistory" :key="item"
-          class="h-8 px-3 max-w-37.5 truncate border-[0.5px] border-stroke-2 rounded-xs text-xs leading-8 text-foreground-2"
+          class="h-7.5 leading-7.5 px-2 max-w-35 truncate border-[0.5px] border-stroke-2 rounded-xs text-[13px] text-foreground-2"
           @click="search(item)">
           {{ item }}</div>
         <div v-if="collapsible"
-          class="w-8 h-8 border-[0.5px] border-stroke-2 rounded-xs flex justify-center items-center"
+          class="w-7.5 h-7.5 rounded-xs border-[0.5px] border-stroke-2 flex justify-center items-center"
           @click="historyExpanded = !historyExpanded">
           <svg-icon class="transition-transform duration-300" :class="{ 'rotate-180': historyExpanded }"
             name="chevron-down" :size="16" color="var(--icon-color)" />
@@ -25,10 +25,14 @@
         <h2 class="text-xs font-medium text-foreground">猜你想搜</h2>
         <svg-icon name="refresh" :size="20" color="var(--icon-color)" @click="refreshGuess" />
       </div>
-      <div class="mt-4 grid grid-cols-2 gap-4">
-        <div v-for="item in guessList" :key="item" class="truncate text-xs text-foreground-2" @click="search(item)">
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <div v-for="item in guessList" :key="item" class="truncate text-[13px] text-foreground-2" @click="search(item)">
           {{ item }}</div>
       </div>
+    </section>
+    <!-- 热搜榜 -->
+    <section class="mt-4">
+      <ranking-list v-bind="rankingData" />
     </section>
   </div>
 </template>
@@ -36,6 +40,7 @@
 <script lang="ts" setup>
 import { ref, computed, watch, nextTick, onMounted } from 'vue';
 
+import RankingList from '@/components/RankingList.vue';
 import { useSuggestions } from '@/hooks/useSearchBar';
 
 const historyList = ref([
@@ -59,6 +64,23 @@ const guessList = ref([
   '小米平板8',
   'iphone 18 pro max',
 ]);
+
+// 热搜榜数据
+const rankingData = {
+  title: '热搜榜',
+  items: [
+    { title: '大疆 OP4 云台相机', subtitle: '一寸万象 光影随行', image: '/search/img-1.png' },
+    { title: 'TWM 机能感复古皮衣', subtitle: '硬核质感 经久耐看', image: '/search/img-2.png', badge: '新品发售' },
+    { title: '圣罗兰小金条', subtitle: '丝滑质地 上嘴惊艳', image: '/search/img-3.png' },
+    { title: '凯乐石冲锋衣', subtitle: '防不胜防 掌控赛场', image: '/search/img-4.png' },
+    { title: '拉夫劳伦帽子', subtitle: '质感高级 通勤必备', image: '/search/img-5.png' },
+    { title: '华为 Mate 90 Pro Max', subtitle: '麒麟九核 摄影两亿', image: '/search/img-6.png', badge: '万人搜过' },
+    { title: '西太后女生腕表', subtitle: '光影流转 腕间艺术', image: '/search/img-7.png' },
+    { title: 'Mardi 休闲卫衣', subtitle: '小雏菊印花 宽松百搭', image: '/search/img-8.png' },
+    { title: 'LV 羊毛绒围巾', subtitle: '经典字母 秋冬必入', image: '/search/img-9.png' },
+    { title: '适乐肤舒缓洗面奶', subtitle: '温和洁面 洗后不紧绷', image: '/search/img-10.png' },
+  ],
+};
 
 const historyRef = ref<HTMLElement>();
 const historyExpanded = ref(false);

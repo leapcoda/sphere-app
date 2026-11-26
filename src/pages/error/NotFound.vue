@@ -6,7 +6,7 @@
     </div>
     <div class="flex items-center text-sm">
       <span class="tracking-[1px] opacity-50">「迷途知返，往哲是与」</span>
-      <router-link to="/">回到探索页</router-link>
+      <router-link to="/">回到首页</router-link>
     </div>
   </div>
 </template>

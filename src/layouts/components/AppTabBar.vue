@@ -33,6 +33,10 @@ const change = (value: string) => {
   --td-tab-bar-color: var(--color-foreground-4);
   --td-tab-bar-active-color: var(--color-foreground);
 
+  &-item {
+    margin: 6px 0;
+  }
+
   :deep(.t-tab-bar-item__icon) {
     height: 24px !important;
   }

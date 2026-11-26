@@ -13,13 +13,13 @@ const routes: RouteRecordRaw[] = [
     component: AppLayout,
     children: [
       {
-        path: '',
+        path: 'explore',
         name: 'explore',
         meta: { showNavBar: true, showTabBar: true },
         component: () => import('@/pages/explore/index.vue'),
       },
       {
-        path: 'shop',
+        path: '',
         name: 'shop',
         meta: { showNavBar: true, showTabBar: true },
         component: () => import('@/pages/shop/index.vue'),
